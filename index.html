@@ -971,7 +971,7 @@ function layout(){snapText();centerNav();centerEmpty()}
 
 /* ===== Главная: статистика за выбранный период (по умолчанию 7 дней). Пока демо-данные, одинаковые при каждом открытии ===== */
 var PER=[7,14,30,90],PER_L={7:"7 дней",14:"14 дней",30:"30 дней",90:"90 дней"},HD=7;
-try{var hd0=+localStorage.getItem("portal-home-days");if(PER.indexOf(hd0)>=0)HD=hd0}catch(e){}
+try{var hd0=+localStorage.getItem("twogis-home-days");if(PER.indexOf(hd0)>=0)HD=hd0}catch(e){}
 function hrng(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return function(){h^=h<<13;h>>>=0;h^=h>>>17;h^=h<<5;h>>>=0;return h/4294967296}}
 function nf(v){return Math.round(v).toLocaleString("ru-RU")}
 function dlt(v){return '<span class="dl '+(v>=0?'up':'dn')+'">'+(v>=0?'↗':'↘')+' '+Math.abs(v)+'%</span>'}
@@ -1257,8 +1257,8 @@ var PCOL={"Кофейный":"#624F40","Графит":"#202327","Хвойный"
 var OPT={pcolor:Object.keys(PCOL),lang:["Русский","Беларуская","English"],mode:["Ежедневно","Пн–Пт","Пн–Сб","Круглосуточно"],open:times(6,13),close:times(18,26),
   "loyalty.kind":["Скидка","Кэшбэк баллами","Подарок"],"loyalty.size":["3%","5%","7%","10%","15%"],
   "loyalty.scope":["Заказы на вынос","Все заказы","Доставка"],"loyalty.welcome":["Без бонуса","100 баллов","Кофе в подарок"]};
-/* Публикация: страница гостя живёт в том же репозитории GitHub Pages — nixroll.github.io/portal/<адрес>/ */
-var REPO="nixroll/portal",SITE="nixroll.github.io/portal/";
+/* Публикация: страница гостя живёт в том же репозитории GitHub Pages — nixroll.github.io/twogis/<адрес>/ */
+var REPO="nixroll/twogis",SITE="nixroll.github.io/twogis/";
 function fid(){return Math.random().toString(36).slice(2,8)}
 /* Меню заведения: категория · блюдо · описание · выход · цена (BYN). Пока придуманное, как будто уже распознано с фото */
 var FOOD=[["Кофе","Эспрессо","","30 мл",3.5],["Кофе","Американо","","200 мл",4],["Кофе","Капучино","","250 мл",5.5],["Кофе","Флэт уайт","Двойной эспрессо и молоко","200 мл",6],["Кофе","Раф ванильный","","300 мл",6.5],["Кофе","Латте","","350 мл",6],
@@ -1296,13 +1296,13 @@ var P={online:true,seo:true,lang:"Русский",slug:"ranak",name:"Ранак"
   links:{google:{show:true,url:"g.page/ranak"},instagram:{show:true,url:"instagram.com/ranak.by"},telegram:{show:true,url:"t.me/ranak"},newtab:true,utm:false},
   pub:{at:"",hash:""}};
 /* сохранённое в браузере: объекты сливаем по ключам, списки (карточки, меню) берём целиком */
-(function(){try{var sv=JSON.parse(localStorage.getItem("portal-settings-3")||"null");if(!sv)return;
+(function(){try{var sv=JSON.parse(localStorage.getItem("twogis-settings-3")||"null");if(!sv)return;
   function deep(a,b){for(var k in b){if(!(k in a))continue;if(Array.isArray(a[k])){if(Array.isArray(b[k]))a[k]=b[k]}else if(b[k]&&typeof b[k]=="object"&&a[k]&&typeof a[k]=="object")deep(a[k],b[k]);else a[k]=b[k]}}deep(P,sv)}catch(e){}})();
 P.food.forEach(det); /* у сохранённых раньше блюд появляются описание, состав и КБЖУ */
 P.cards.forEach(function(c){if(c.id=="merch"&&(c.kind=="link"||c.kind=="shop")){var its=c.kind=="shop"&&c.items&&c.items.length?c.items:merch();
     if(!P.food.some(function(f){return f.cat=="Мерч"}))its.forEach(function(t){P.food.push({id:fid(),cat:"Мерч",name:t.name,desc:"",out:"",price:t.price,img:t.img||"",show:true})});
     c.kind="menu";c.cat="Мерч";c.link="";delete c.items}if(c.kind=="shop"&&!Array.isArray(c.items))c.items=[];if(c.id=="team"&&c.kind=="link"&&!c.jobs){c.kind="jobs";c.jobs=JOBS()}if(c.kind=="jobs"&&!Array.isArray(c.jobs))c.jobs=[]}); /* мерч переехал в меню последней вкладкой */
-function save(){try{localStorage.setItem("portal-settings-3",JSON.stringify(P))}catch(e){toast("Не хватает места в браузере для фото",4000)}}
+function save(){try{localStorage.setItem("twogis-settings-3",JSON.stringify(P))}catch(e){toast("Не хватает места в браузере для фото",4000)}}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function getK(k){return k.split(".").reduce(function(o,x){return o[x]},P)}
 function setK(k,v){var a=k.split("."),o=P;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
@@ -1569,12 +1569,12 @@ function openScan(src,f){var steps=["Читаем текст на фото","Н�
         d.chg.map(function(p){return '<div><span>'+esc(p[0].name)+'<small>'+esc(p[0].cat)+'</small></span><b><s>'+money(p[0].price)+'</s> '+money(p[1][4])+'</b><i class="badge">Цена</i></div>'}).join("")+'</div>':'');
     if(!d.add.length&&!d.chg.length){m.ok.textContent="Готово"}m.ok.disabled=false})()}
 /* ===== Публикация на GitHub Pages: один коммит с папкой <адрес>/ (index.html + portal.json + фото) ===== */
-var TOKK="portal-gh-token",pubBusy=false;
+var TOKK="twogis-gh-token",pubBusy=false;
 function tok(){try{return localStorage.getItem(TOKK)||""}catch(e){return ""}}
 function pubBtn(){var b=$("#addb");if(!b||document.body.dataset.page!="portal")return;b.disabled=pubBusy;$("#addTx").textContent=pubBusy?"Публикуем…":"Опубликовать";b.classList.toggle("dirty",P.online&&(!P.pub.at||dirty()))}
 /* «Опубликовать» в песочнице Claude: её браузер не пускает к GitHub, поэтому настройки уезжают в кабинет на GitHub Pages
    (в адресе после #, на сервер не уходят), там — подтверждение и публикация тем же токеном */
-var HOME_KAB="https://nixroll.github.io/portal/";
+var HOME_KAB="https://nixroll.github.io/twogis/";
 function canGH(){return /github\.io$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)}
 function publish(){if(pubBusy)return;if(!canGH()){handoff();return}if(!tok())askToken();else doPublish()}
 function b64url(bytes){var r="";for(var i=0;i<bytes.length;i+=8192)r+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));return btoa(r).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
@@ -1588,7 +1588,7 @@ async function takeImport(h){var m=/^#import(gz)?=([A-Za-z0-9_-]+)$/.exec(h);if(
   try{var u=unb64url(m[2]);if(m[1])u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
     var d=JSON.parse(new TextDecoder().decode(u));if(!d||typeof d!="object"||!Array.isArray(d.cards))throw 0;
     openModal({title:"Изменения из песочницы",ok:"Опубликовать",body:'<p class="mt">Пришли настройки портала из песочницы Claude. Они заменят настройки в этом браузере и опубликуются по адресу <em>'+purl()+'</em>.</p>',
-      onOk:function(){delete d.pub;d.pub=P.pub;try{localStorage.setItem("portal-settings-3",JSON.stringify(d));sessionStorage.setItem("portal-autopub","1")}catch(e){toast("Не хватает места в браузере",4000);return}location.reload()}})}
+      onOk:function(){delete d.pub;d.pub=P.pub;try{localStorage.setItem("twogis-settings-3",JSON.stringify(d));sessionStorage.setItem("twogis-autopub","1")}catch(e){toast("Не хватает места в браузере",4000);return}location.reload()}})}
   catch(e){toast("Не удалось прочитать настройки из песочницы",5000)}return true}
 function askToken(err){openModal({title:"Публикация на GitHub",ok:"Опубликовать",
   body:'<p class="mt">Портал публикуется в репозиторий <em>'+REPO+'</em> и открывается по адресу <em>'+purl()+'</em>. Нужен токен GitHub с правом Contents: Read and write. Он хранится только в этом браузере.</p>'+
@@ -1613,13 +1613,13 @@ async function doPublish(){pubBusy=true;pubBtn();var slug=P.slug,files=[],h=hash
     P.pub={at:new Date().toISOString(),hash:h};save();render();toast("Опубликовано, страница обновится за минуту",6000,"https://"+purl()+"/")}
   catch(e){if(e.status==401||e.status==403||e.status==404){try{localStorage.removeItem(TOKK)}catch(x){}askToken(e.status==401?"Токен не подошёл. Создайте новый.":"У токена нет доступа к "+REPO+" (Contents: Read and write).")}
     /* запрос не дошёл до GitHub: так бывает в песочнице Claude — её браузер не пускает к api.github.com. Публикуем из кабинета на GitHub Pages */
-    else if(e instanceof TypeError&&!/github\.io$/.test(location.hostname))toast("Отсюда GitHub недоступен. Опубликуйте из кабинета на nixroll.github.io",8000,"https://nixroll.github.io/portal/#portal")
+    else if(e instanceof TypeError&&!/github\.io$/.test(location.hostname))toast("Отсюда GitHub недоступен. Опубликуйте из кабинета на nixroll.github.io",8000,"https://nixroll.github.io/twogis/#portal")
     else toast("Не удалось опубликовать. Проверьте интернет и попробуйте ещё раз",5000)}
   pubBusy=false;pubBtn()}
 $("#pvsw").addEventListener("click",function(e){var b=e.target.closest("[data-pv]");if(!b)return;var on=b.dataset.pv=="1";document.body.classList.toggle("pvm",on);this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-selected",String(x==b))});if(on)sendPreview()});
 $("#addb").addEventListener("click",function(){if(document.body.dataset.page=="portal")publish();else if(document.body.dataset.page=="home")perMenu(this);else if(document.body.dataset.page=="calendar")newBooking()});
 function perMenu(b){actMenu(b,PER.map(function(d){return '<button class="mi" role="menuitemradio" aria-checked="'+(d==HD)+'" data-a="'+d+'"><span>'+PER_L[d]+'</span>'+(d==HD?CHECK:'')+'</button>'}).join(""),
-  function(a){HD=+a;try{localStorage.setItem("portal-home-days",HD)}catch(e){}$("#addTx").textContent=PER_L[HD];snapText();drawHome()})}
+  function(a){HD=+a;try{localStorage.setItem("twogis-home-days",HD)}catch(e){}$("#addTx").textContent=PER_L[HD];snapText();drawHome()})}
 /* уведомление снизу: текст + «Открыть» или «Вернуть» */
 function toast(m,ms,link,undo){var t=$("#toast");if(!t){t=document.createElement("div");t.id="toast";t.className="toast";t.setAttribute("role","status");document.body.appendChild(t)}
   t.innerHTML='<span>'+esc(m)+'</span>'+(link?'<a href="'+link+'" target="_blank" rel="noopener">Открыть</a>':'')+(undo?'<button>Вернуть</button>':'');
@@ -1635,31 +1635,31 @@ render();
 var MIN=240,MAX=360,root=document.documentElement,rz=$("#rz");
 /* свернуть / развернуть сайдбар: кнопка у названия заведения или клавиша [ */
 function sideMin(on){document.body.classList.toggle("side-min",on);var b=$("#scl");b.setAttribute("aria-pressed",String(on));var t=on?"Развернуть меню":"Свернуть меню";b.setAttribute("aria-label",t);b.title=t+"  [";
-  try{localStorage.setItem("portal-v3-side-min",on?"1":"")}catch(e){}setTimeout(function(){layout();if(window.place)place()},220)}
+  try{localStorage.setItem("twogis-v3-side-min",on?"1":"")}catch(e){}setTimeout(function(){layout();if(window.place)place()},220)}
 $("#scl").addEventListener("click",function(){sideMin(!document.body.classList.contains("side-min"))});
 document.addEventListener("keydown",function(e){if(e.key=="["&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable&&innerWidth>=1024){e.preventDefault();sideMin(!document.body.classList.contains("side-min"))}});
-try{if(localStorage.getItem("portal-v3-side-min"))document.body.classList.add("side-min")}catch(e){}
+try{if(localStorage.getItem("twogis-v3-side-min"))document.body.classList.add("side-min")}catch(e){}
 function setW(w){w=Math.round(Math.min(MAX,Math.max(MIN,w)));root.style.setProperty("--side-drag",w+"px");return w}
-try{var sv=+localStorage.getItem("portal-v3-side");if(sv)setW(sv)}catch(e){}
+try{var sv=+localStorage.getItem("twogis-v3-side");if(sv)setW(sv)}catch(e){}
 rz.addEventListener("pointerdown",function(e){e.preventDefault();rz.setPointerCapture(e.pointerId);document.body.classList.add("rzing");
   var x0=e.clientX,w0=$("#side").getBoundingClientRect().width,w=w0;
   function mv(ev){w=setW(w0+ev.clientX-x0);layout()}
   function up(){rz.removeEventListener("pointermove",mv);rz.removeEventListener("pointerup",up);rz.removeEventListener("pointercancel",up);
-    document.body.classList.remove("rzing");try{localStorage.setItem("portal-v3-side",w)}catch(e){}}
+    document.body.classList.remove("rzing");try{localStorage.setItem("twogis-v3-side",w)}catch(e){}}
   rz.addEventListener("pointermove",mv);rz.addEventListener("pointerup",up);rz.addEventListener("pointercancel",up)});
-rz.addEventListener("dblclick",function(){setW(MIN);layout();try{localStorage.removeItem("portal-v3-side")}catch(e){}});
+rz.addEventListener("dblclick",function(){setW(MIN);layout();try{localStorage.removeItem("twogis-v3-side")}catch(e){}});
 /* ширина превью портала: страница гостя от 320 до 600 px (+32 поля), настройкам остаётся не меньше 480 px; двойной клик — по умолчанию 452 (портал 420 px) */
 var rzv=$("#rzv"),PVD=452;
 function setPV(w){var side=$("#side").getBoundingClientRect().width,mx=Math.max(352,Math.min(632,innerWidth-side-16-480));w=Math.round(Math.min(mx,Math.max(352,w)));
   root.style.setProperty("--pvw",w+"px");$("#pvb").textContent=(w-32)+" px";return w}
-try{var pv0=+localStorage.getItem("portal-v3-view2");if(pv0)setPV(pv0)}catch(e){}
+try{var pv0=+localStorage.getItem("twogis-v3-view2");if(pv0)setPV(pv0)}catch(e){}
 rzv.addEventListener("pointerdown",function(e){e.preventDefault();rzv.setPointerCapture(e.pointerId);document.body.classList.add("rzing","rzv-on");
   var x0=e.clientX,w0=$("#view").getBoundingClientRect().width,w=setPV(w0);
   function mv(ev){w=setPV(w0-(ev.clientX-x0))}
   function up(){rzv.removeEventListener("pointermove",mv);rzv.removeEventListener("pointerup",up);rzv.removeEventListener("pointercancel",up);
-    document.body.classList.remove("rzing","rzv-on");try{localStorage.setItem("portal-v3-view2",w)}catch(e){}}
+    document.body.classList.remove("rzing","rzv-on");try{localStorage.setItem("twogis-v3-view2",w)}catch(e){}}
   rzv.addEventListener("pointermove",mv);rzv.addEventListener("pointerup",up);rzv.addEventListener("pointercancel",up)});
-rzv.addEventListener("dblclick",function(){setPV(PVD);root.style.removeProperty("--pvw");try{localStorage.removeItem("portal-v3-view2")}catch(e){}});
+rzv.addEventListener("dblclick",function(){setPV(PVD);root.style.removeProperty("--pvw");try{localStorage.removeItem("twogis-v3-view2")}catch(e){}});
 
 new ResizeObserver(layout).observe(document.body);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
@@ -1679,7 +1679,7 @@ P.set={name:"Ранак",kind:"Ресторан",tz:"Минск · GMT+3",
   gconfirm:true,remind:"За 2 часа",review:true,channel:"SMS",tnew:true,tchat:true,tcancel:true,digest:"В 9:00",sound:false,
   theme:"Как в системе",accent:"Фиолетовый",badge:true,start:"Главная",locs:[{name:"Ранак на Свободы",addr:"пл. Свободы 4",tz:"Минск · GMT+3"},{name:"Ранак на Победителей",addr:"пр. Победителей 9",tz:"Минск · GMT+3"},{name:"Ранак на Зыбицкой",addr:"ул. Зыбицкая 6",tz:"Минск · GMT+3"}],loc:0};
 P.nl={tz:"Минск · GMT+3"}; /* поля окна «Новая локация» */
-(function(){try{var sv=JSON.parse(localStorage.getItem("portal-settings-3")||"null");if(sv&&sv.set)for(var k in sv.set)if(k in P.set)P.set[k]=sv.set[k]}catch(e){}})();
+(function(){try{var sv=JSON.parse(localStorage.getItem("twogis-settings-3")||"null");if(sv&&sv.set)for(var k in sv.set)if(k in P.set)P.set[k]=sv.set[k]}catch(e){}})();
 P.set.locs=P.set.locs.map(function(l){return typeof l=="string"?{name:"Ранак",addr:l,tz:P.set.tz}:l}); /* раньше локация была просто адресом */
 /* Локации — таблица как в Linear (Members): колонки «Локация · Статус · ⋮» */
 function locTable(){return '<div class="th" role="row"><span role="columnheader">Локация</span><span role="columnheader">Статус</span><span></span></div>'+
@@ -1838,7 +1838,7 @@ buildSettings();applySettings();render();
 var IMPH=/^#import(gz)?=[A-Za-z0-9_-]+$/.test(location.hash)?location.hash:"";if(IMPH)history.replaceState(null,"",location.pathname+location.search+"#portal"); /* пришло из песочницы — открываем «Портал» */
 route();
 if(IMPH)takeImport(IMPH);
-try{if(sessionStorage.getItem("portal-autopub")){sessionStorage.removeItem("portal-autopub");setTimeout(publish,300)}}catch(e){}
+try{if(sessionStorage.getItem("twogis-autopub")){sessionStorage.removeItem("twogis-autopub");setTimeout(publish,300)}}catch(e){}
 
 /* ===== TABBAR: Главная · Мультичат · Календарь · «•••» (открывает боковое меню) ===== */
 (function(){var q=new URLSearchParams(location.search).get("tabbar");if(q=="0")return;document.body.classList.add("tb-on");
