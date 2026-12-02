@@ -18,7 +18,12 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav-item>span{flex:1;min-width:0;padding-bottom:2px}
 .nav-item>img:last-child:not(:first-child){margin-left:-4px}
 .nav-item:hover{color:var(--primary)}
-.navigation>a[aria-current="page"]{color:var(--primary);background:var(--panel);border-radius:8px}
+.navigation>a[aria-current="page"]{color:var(--green)}
+.navigation>a[href="#company"][aria-current="page"]>img:first-child{content:url("assets/company-active.svg")}
+.navigation>a[href="#advertising"][aria-current="page"]>img:first-child{content:url("assets/advertising-active.svg")}
+.navigation>a[href="#statistics"][aria-current="page"]>img:first-child{content:url("assets/statistics-active.svg")}
+.navigation>a[href="#services"][aria-current="page"]>img:first-child{content:url("assets/services-active.svg")}
+.navigation>a[href="#competitors"][aria-current="page"]>img:first-child{content:url("assets/competitors-active.svg")}
 .portal-group{padding:6px 0}
 .portal-toggle{min-height:34px;padding:5px 0;color:var(--green)}
 .portal-toggle:hover{color:var(--green)}
@@ -26,7 +31,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .portal-toggle[aria-expanded="false"] .portal-chevron{rotate:0deg}
 .submenu{display:flex;flex-direction:column;padding-left:27px}
 .submenu a{display:block;padding:10px 9px 12px;font-size:14px;line-height:18px;letter-spacing:-.28px;color:var(--accent);border-radius:8px}
-.submenu a:hover,.submenu a[aria-current="page"]{background:var(--panel);color:var(--primary)}
+.submenu a:hover{color:var(--primary)}
+.submenu a[aria-current="page"]{color:var(--green)}
 .sidebar-footer{margin-top:auto;flex:none;padding-top:16px}
 .footer-item{display:flex;align-items:center;gap:12px;min-height:46px;color:var(--accent)}
 .footer-item>span{padding-bottom:2px}
