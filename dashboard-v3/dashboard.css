@@ -34,7 +34,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .portal-toggle[aria-expanded="false"] .portal-chevron{rotate:0deg}
 .submenu{display:flex;flex-direction:column;padding-left:27px}
 .submenu a{display:block;padding:10px 9px 12px;font-size:14px;line-height:18px;letter-spacing:-.28px;color:var(--accent);border-radius:8px}
-.submenu a:hover,.submenu a[aria-current="page"]{background:var(--panel);color:var(--primary)}
+.submenu a:hover{color:var(--primary)}
+.submenu a[aria-current="page"]{background:var(--panel)}
 .sidebar-footer{margin-top:auto;flex:none;padding-top:16px}
 .footer-item{display:flex;align-items:center;gap:12px;min-height:46px;color:var(--accent)}
 .footer-item>span{padding-bottom:2px}
