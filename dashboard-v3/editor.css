@@ -1,0 +1,24 @@
+/* Только встраиваемый редактор для dashboard-v3. Основной кабинет остаётся самостоятельным. */
+html.portal-editor,html.portal-editor body{background:#fff;color-scheme:light}
+html.portal-editor body .app{min-width:0;padding:0;gap:0}
+html.portal-editor body .side,html.portal-editor body .scrim,html.portal-editor body .tabbar,html.portal-editor body .sbb{display:none}
+html.portal-editor body .pg{border-radius:0;translate:none;transition:none}
+html.portal-editor body .pg::after{display:none}
+html.portal-editor body[data-page="portal"] .tb{top:0;left:0;right:0}
+@media(min-width:800px){
+  html.portal-editor body[data-page="portal"] .tb{right:calc(var(--pvw,452px) + var(--h))}
+  html.portal-editor body[data-page="portal"] .body{margin:calc(44px + var(--h)) calc(var(--pvw,452px) + var(--h)) 0 0;visibility:visible}
+  html.portal-editor body[data-page="portal"] .pvsw{display:none}
+  html.portal-editor body[data-page="portal"] .view{display:block;position:absolute;top:0;right:0;bottom:0;left:auto;width:var(--pvw,452px);padding:16px;overflow-y:auto;box-shadow:inset var(--h) 0 0 var(--border-secondary-alt)}
+  html.portal-editor body[data-page="portal"] .pv{position:relative;inset:auto;height:100%;min-height:0;border-radius:10px}
+  html.portal-editor body[data-page="portal"] .pv::after{display:block}
+  html.portal-editor body[data-page="portal"] .pv iframe{position:static;width:100%;min-width:0;height:100%}
+  html.portal-editor body[data-page="portal"] .rzv{display:block;position:absolute;top:0;bottom:0;right:calc(var(--pvw,452px) - 4px);width:8px;cursor:col-resize;touch-action:none;z-index:8}
+  html.portal-editor body .pvb{position:absolute;top:28px;left:0;right:0;z-index:3;width:max-content;margin:0 auto;padding:4px 10px;border-radius:9999px;background:var(--text-primary);color:var(--bg-primary);font-size:12px;line-height:18px;opacity:0;pointer-events:none}
+  html.portal-editor body.rzv-on .pvb{opacity:1}
+  html.portal-editor body.rzing .view iframe{pointer-events:none}
+}
+@media(max-width:799px){
+  html.portal-editor body[data-page="portal"] .body{margin:calc(96px + var(--h)) 0 0}
+  html.portal-editor body[data-page="portal"] .pvsw{display:flex}
+}

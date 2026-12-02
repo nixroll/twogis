@@ -8,13 +8,16 @@
 
 - Вход в инструменты: https://nixroll.github.io/twogis/tools/
 - Кабинет: https://nixroll.github.io/twogis/
+- Кабинет 2ГИС · v3: https://nixroll.github.io/twogis/dashboard-v3/#portal/site
 - Гостевой портал «Ранак»: https://nixroll.github.io/twogis/ranak/
 
 Исходные сайты `nixroll.github.io/portal/` и `nixroll.github.io/portal-platform/` не меняются.
 
 ## Структура
 
-- `tools/index.html` — страница входа с двумя ссылками.
+- `tools/index.html` — страница входа с тремя ссылками.
+- `dashboard-v3/` — новая светлая оболочка по макету 2ГИС. Раздел «Портал → Сайт» встраивает общий редактор из `index.html?editor=2gis&tabbar=0#portal`; остальные разделы показывают пустое состояние. Данные и публикация общие с основным кабинетом, ключи по-прежнему `twogis-`.
+- `dashboard-v3/assets/` — локальные оригинальные изображения и иконки из макета Figma.
 - `index.html` + `img/` — актуальный кабинет.
 - `guest.html` — шаблон гостевого портала и предпросмотр в кабинете.
 - `ranak/` — опубликованный гостевой портал и его `portal.json`.

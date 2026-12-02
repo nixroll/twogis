@@ -865,6 +865,14 @@ body[data-page="home"] .addb{padding:0 8px 0 12px}
   .pr .ct .pin{flex:1;width:auto;min-width:0}
 }
 </style>
+<link rel="stylesheet" href="dashboard-v3/editor.css">
+<script>
+/* Режим редактора в третьей версии: та же логика и данные, отдельная светлая оболочка. */
+if(new URLSearchParams(location.search).get("editor")==="2gis"){
+  document.documentElement.classList.add("portal-editor");
+  document.documentElement.dataset.theme="light";
+}
+</script>
 </head>
 <body>
 <div class="app">
@@ -923,7 +931,8 @@ body[data-page="home"] .addb{padding:0 8px 0 12px}
 "use strict";
 var $=function(s){return document.querySelector(s)};
 /* тема для проверки: ?theme=dark или ?theme=light; без параметра — как в системе */
-var th=new URLSearchParams(location.search).get("theme");if(th=="dark"||th=="light")document.documentElement.dataset.theme=th;
+var editor2gis=document.documentElement.classList.contains("portal-editor");
+var th=editor2gis?"light":new URLSearchParams(location.search).get("theme");if(th=="dark"||th=="light")document.documentElement.dataset.theme=th;
 
 /* иконки из Figma (Untitled UI, линия 1.2), цвет — currentColor */
 var IC={
@@ -1244,9 +1253,9 @@ function mcSend(t){var c=MCV.filter(function(x){return x.id==MCA})[0];if(!c||!t.
   el.addEventListener("input",function(e){if(e.target.id=="mcq"){MCQ=e.target.value;$(".mci").innerHTML=mcList();return}
     if(e.target.id=="mcin"){var t=e.target;t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight)+"px";$("[data-mcsend]").disabled=!t.value.trim()}});
   el.addEventListener("keydown",function(e){if(e.target.id=="mcin"&&e.key=="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();mcSend(e.target.value)}})})();
-function route(){var h=location.hash.slice(1),it=NAV.filter(function(n){return n[0]==h})[0]||NAV.filter(function(n){return P.set&&n[1]==P.set.start})[0]||NAV[0];
+function route(){var h=editor2gis?"portal":location.hash.slice(1),it=NAV.filter(function(n){return n[0]==h})[0]||NAV.filter(function(n){return P.set&&n[1]==P.set.start})[0]||NAV[0];
   document.querySelectorAll("#nav a").forEach(function(a){if(a.dataset.id==it[0])a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  $("#title").textContent=it[1];document.body.dataset.page=it[0];$("#addTx").textContent=it[0]=="portal"?"Опубликовать":it[0]=="home"?PER_L[HD]:it[0]=="calendar"?"Бронь":"Виджет";if(it[0]=="portal"||it[0]=="home"||it[0]=="calendar")delete $("#addTx").dataset.w;else $("#addTx").dataset.w=47;if(it[0]=="home")drawHome();if(it[0]=="chat")drawChat();if(it[0]=="calendar")drawCal();if(it[0]=="clients")drawClients();$("#addb").disabled=false;if(it[0]=="portal")pubBtn();document.title=it[1]+" — Портал";layout()}
+  $("#title").textContent=editor2gis?"Сайт":it[1];document.body.dataset.page=it[0];$("#addTx").textContent=it[0]=="portal"?"Опубликовать":it[0]=="home"?PER_L[HD]:it[0]=="calendar"?"Бронь":"Виджет";if(it[0]=="portal"||it[0]=="home"||it[0]=="calendar")delete $("#addTx").dataset.w;else $("#addTx").dataset.w=47;if(it[0]=="home")drawHome();if(it[0]=="chat")drawChat();if(it[0]=="calendar")drawCal();if(it[0]=="clients")drawClients();$("#addb").disabled=false;if(it[0]=="portal")pubBtn();document.title=it[1]+" — Портал";layout()}
 window.addEventListener("hashchange",route);
 /* ================= Портал: вкладки «Общее · Меню · Лояльность · Ссылки» =================
    Структура как в настройках Linear: заголовок раздела → карточки со строками «название + подпись | контрол».
@@ -1416,8 +1425,10 @@ window.portalData=pdata; /* для проверки и выгрузки portal.j
 function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=(Math.imul(h,33)^s.charCodeAt(i))>>>0;return h.toString(36)}
 function dirty(){return hash(JSON.stringify(pdata("../")))!=P.pub.hash}
 /* превью справа — та же страница гостя (guest.html) в iframe, данные уходят через postMessage */
+function sendVenue(){if(editor2gis&&parent!==window)parent.postMessage({type:"twogis-venue",name:P.name,addr:P.addr,logo:P.logo},location.origin)}
+addEventListener("message",function(e){if(editor2gis&&e.origin===location.origin&&e.source===parent&&e.data&&e.data.type==="twogis-venue-request")sendVenue()});
 var pvReady=false;
-function sendPreview(){var f=$("#pvf");if(f&&pvReady)f.contentWindow.postMessage({type:"portal",data:pdata("")},"*")}
+function sendPreview(){sendVenue();var f=$("#pvf");if(f&&pvReady)f.contentWindow.postMessage({type:"portal",data:pdata("")},"*")}
 addEventListener("message",function(e){if(e.data&&e.data.type=="portal-ready"){pvReady=true;sendPreview()}});
 /* превью и состояние строк — всегда по текущим настройкам */
 function render(){var bg=PCOL[P.pcolor]||PCOL["Кофейный"];
@@ -1732,7 +1743,7 @@ var accEl=document.createElement("style");document.head.appendChild(accEl);
 function applySettings(){var a=ACC[P.set.accent]||ACC["Фиолетовый"],L="--brand-solid:"+a[0]+";--fg-brand-primary:"+a[0]+";--brand-solid-hover:"+a[1]+";--border-brand:"+a[3]+";--indigo-500:"+a[5],
   D="--brand-solid:"+a[0]+";--fg-brand-primary:"+a[2]+";--brand-solid-hover:"+a[2]+";--border-brand:"+a[4]+";--indigo-500:"+a[5];
   accEl.textContent=':root,.pv[data-theme="light"]{'+L+'}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){'+D+'}}:root[data-theme="dark"],.pv[data-theme="dark"]{'+D+'}';
-  var r=document.documentElement;if(P.set.theme=="Светлая")r.dataset.theme="light";else if(P.set.theme=="Тёмная")r.dataset.theme="dark";else if(th!="dark"&&th!="light")delete r.dataset.theme;else r.dataset.theme=th;
+  var r=document.documentElement;if(editor2gis||P.set.theme=="Светлая")r.dataset.theme="light";else if(P.set.theme=="Тёмная")r.dataset.theme="dark";else if(th!="dark"&&th!="light")delete r.dataset.theme;else r.dataset.theme=th;
   document.body.classList.toggle("nobadge",!P.set.badge);setThemeColor();
   var cur=P.set.locs[P.set.loc]||{},l=$("#loc");l.querySelector("span").textContent=cur.addr||"";l.title=cur.name?cur.name+" · "+cur.addr:"";
   document.querySelectorAll('.sel[data-sel="set.accent"] .dot').forEach(function(d){d.style.setProperty("--c",a[0])})}
@@ -1841,7 +1852,7 @@ if(IMPH)takeImport(IMPH);
 try{if(sessionStorage.getItem("twogis-autopub")){sessionStorage.removeItem("twogis-autopub");setTimeout(publish,300)}}catch(e){}
 
 /* ===== TABBAR: Главная · Мультичат · Календарь · «•••» (открывает боковое меню) ===== */
-(function(){var q=new URLSearchParams(location.search).get("tabbar");if(q=="0")return;document.body.classList.add("tb-on");
+(function(){var q=new URLSearchParams(location.search).get("tabbar");if(editor2gis||q=="0")return;document.body.classList.add("tb-on");
   var bar=$("#tabbar"),T=[["home","Главная","home-smile"],["chat","Мультичат","inbox-01"],["calendar","Календарь","calendar"]];
   function big(n){return ico(n).replace('width="16" height="16"','width="24" height="24"').replace('stroke-width="1.2"','stroke-width="1.33"')}
   var DOTS='<svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.33" cy="8" r="1"/><circle cx="8" cy="8" r="1"/><circle cx="12.67" cy="8" r="1"/></svg>';

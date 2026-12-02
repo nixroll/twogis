@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f2f2">
+  <title>Сайт — 2ГИС для бизнеса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">К содержимому</a>
+  <aside class="sidebar" id="sidebar" aria-label="Разделы кабинета">
+    <a class="brand" href="#portal/site" aria-label="2ГИС для бизнеса — Сайт"><img src="assets/logo.svg" alt="2ГИС для бизнеса" width="209" height="30"></a>
+    <nav class="navigation" aria-label="Основные разделы">
+      <a class="nav-item" href="#company"><img src="assets/company.svg" width="24" height="24" alt=""><span>Моя компания</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
+      <a class="nav-item" href="#advertising"><img src="assets/advertising.svg" width="24" height="24" alt=""><span>Реклама 2ГИС</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
+      <a class="nav-item" href="#statistics"><img src="assets/statistics.svg" width="24" height="24" alt=""><span>Статистика</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
+      <a class="nav-item" href="#services"><img src="assets/services.svg" width="24" height="24" alt=""><span>Сервисы</span></a>
+      <a class="nav-item" href="#competitors"><img src="assets/competitors.svg" width="24" height="24" alt=""><span>Конкуренты</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
+      <div class="portal-group">
+        <button class="nav-item portal-toggle" id="portal-toggle" aria-expanded="true" aria-controls="portal-submenu"><img src="assets/portal.svg" width="24" height="24" alt=""><span>Портал</span><img class="portal-chevron" src="assets/portal-chevron.svg" width="24" height="24" alt=""></button>
+        <div class="submenu" id="portal-submenu">
+          <a href="#portal/site" aria-current="page">Сайт</a>
+          <a href="#portal/booking">Бронирование</a>
+          <a href="#portal/clients">Клиенты</a>
+        </div>
+      </div>
+    </nav>
+    <footer class="sidebar-footer">
+      <a class="footer-item" href="#download"><img src="assets/download.svg" width="24" height="24" alt=""><span>Скачать приложение</span></a>
+      <a class="footer-item" href="#support"><img src="assets/support.svg" width="24" height="24" alt=""><span>Написать в поддержку</span></a>
+      <div class="legal"><span>©2ГИС</span><a href="#legal">Правовая информация</a></div>
+    </footer>
+  </aside>
+  <button class="scrim" id="scrim" aria-label="Закрыть меню" hidden></button>
+  <div class="dashboard">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">Меню</button>
+        <a class="venue" href="#company" aria-label="Ранак — Моя компания">
+          <img class="avatar" id="venue-logo" src="assets/venue.png" alt="" width="36" height="36">
+          <span class="venue-label"><span class="venue-name"><span id="venue-name">Ранак</span><img src="assets/verified.svg" alt="Подтверждено" width="15" height="15"></span><span class="subtitle" id="venue-address">Минск, пл. Свободы 4</span></span>
+          <img class="venue-chevron" src="assets/venue-chevron.svg" alt="" width="24" height="24">
+        </a>
+        <a class="profile" href="#profile" aria-label="Профиль — Алена Иванова">
+          <span class="profile-label"><span>Алена Иванова</span><span class="subtitle">aiv@rocketdata.io</span></span>
+          <img class="avatar" src="assets/profile.png" width="36" height="36" alt="">
+        </a>
+      </div>
+    </header>
+    <main class="workspace" id="workspace" tabindex="-1" aria-label="Сайт">
+      <iframe id="site-editor" src="../?editor=2gis&amp;tabbar=0#portal" title="Сайт — настройки портала и предпросмотр"></iframe>
+      <section class="empty-page" id="empty-page" aria-labelledby="page-title" hidden>
+        <header class="toolbar"><h1 id="page-title">Бронирование</h1><span class="widget"><img src="assets/plus.svg" width="14" height="14" alt="">Виджет</span></header>
+        <div class="empty-content"><div class="empty-state"><img src="assets/empty-heart.png" width="96" height="96" alt=""><p>Раздел пока пустой</p></div></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

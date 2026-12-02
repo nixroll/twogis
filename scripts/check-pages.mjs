@@ -4,7 +4,7 @@ import { dirname, resolve, sep } from 'node:path';
 import { Script } from 'node:vm';
 
 const root = resolve(import.meta.dirname, '..');
-const pages = ['index.html', 'guest.html', 'ranak/index.html', 'tools/index.html'];
+const pages = ['index.html', 'guest.html', 'ranak/index.html', 'tools/index.html', 'dashboard-v3/index.html'];
 let references = 0;
 function localReference(value, page) {
   if (!value || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(value)) return;
@@ -18,7 +18,11 @@ for (const page of pages) {
   const html = readFileSync(resolve(root, page), 'utf8');
   assert(/<meta[^>]+name=["']viewport["']/i.test(html), `${page}: missing responsive viewport`);
   for (const [, attributes, js] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
-    if (!/\bsrc\s*=|type=["']application\/ld\+json/i.test(attributes)) new Script(js, { filename: page });
+    const external = /\bsrc\s*=\s*["']([^"']+)["']/i.exec(attributes);
+    if (external && !/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(external[1])) {
+      const path = resolve(dirname(resolve(root, page)), external[1]);
+      new Script(readFileSync(path, 'utf8'), { filename: path });
+    } else if (!/\bsrc\s*=|type=["']application\/ld\+json/i.test(attributes)) new Script(js, { filename: page });
   }
   const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   for (const [, , value] of markup.matchAll(/\b(?:src|href)\s*=\s*(["'])(.*?)\1/gi)) localReference(value, page);
