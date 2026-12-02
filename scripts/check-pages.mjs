@@ -20,7 +20,7 @@ for (const page of pages) {
   for (const [, attributes, js] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const external = /\bsrc\s*=\s*["']([^"']+)["']/i.exec(attributes);
     if (external && !/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(external[1])) {
-      const path = resolve(dirname(resolve(root, page)), external[1]);
+      const path = resolve(dirname(resolve(root, page)), decodeURIComponent(external[1].split(/[?#]/)[0]));
       new Script(readFileSync(path, 'utf8'), { filename: path });
     } else if (!/\bsrc\s*=|type=["']application\/ld\+json/i.test(attributes)) new Script(js, { filename: page });
   }

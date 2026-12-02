@@ -10,31 +10,31 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="dashboard.css?v=20261202-4">
-  <script src="dashboard.js" defer></script>
+  <script src="dashboard.js?v=20261202-5" defer></script>
 </head>
 <body>
-  <a class="skip" href="#workspace">К содержимому</a>
+  <a class="skip" href="./">К содержимому</a>
   <aside class="sidebar" id="sidebar" aria-label="Разделы кабинета">
-    <a class="brand" href="#portal/site" aria-label="2ГИС для бизнеса — Сайт"><img src="assets/logo.svg" alt="2ГИС для бизнеса" width="209" height="30"></a>
+    <a class="brand" href="./" data-page="portal/site" aria-label="2ГИС для бизнеса — Сайт"><img src="assets/logo.svg" alt="2ГИС для бизнеса" width="209" height="30"></a>
     <nav class="navigation" aria-label="Основные разделы">
-      <a class="nav-item" href="#company"><span class="nav-icon" data-icon="company" aria-hidden="true"></span><span>Моя компания</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
-      <a class="nav-item" href="#advertising"><span class="nav-icon" data-icon="advertising" aria-hidden="true"></span><span>Реклама 2ГИС</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
-      <a class="nav-item" href="#statistics"><span class="nav-icon" data-icon="statistics" aria-hidden="true"></span><span>Статистика</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
-      <a class="nav-item" href="#services"><span class="nav-icon" data-icon="services" aria-hidden="true"></span><span>Сервисы</span></a>
-      <a class="nav-item" href="#competitors"><span class="nav-icon" data-icon="competitors" aria-hidden="true"></span><span>Конкуренты</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
+      <a class="nav-item" href="./" data-page="company"><span class="nav-icon" data-icon="company" aria-hidden="true"></span><span>Моя компания</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
+      <a class="nav-item" href="./" data-page="advertising"><span class="nav-icon" data-icon="advertising" aria-hidden="true"></span><span>Реклама 2ГИС</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
+      <a class="nav-item" href="./" data-page="statistics"><span class="nav-icon" data-icon="statistics" aria-hidden="true"></span><span>Статистика</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
+      <a class="nav-item" href="./" data-page="services"><span class="nav-icon" data-icon="services" aria-hidden="true"></span><span>Сервисы</span></a>
+      <a class="nav-item" href="./" data-page="competitors"><span class="nav-icon" data-icon="competitors" aria-hidden="true"></span><span>Конкуренты</span><img src="assets/chevron.svg" width="24" height="24" alt=""></a>
       <div class="portal-group">
         <button class="nav-item portal-toggle" id="portal-toggle" aria-expanded="true" aria-controls="portal-submenu"><img src="assets/portal.svg" width="24" height="24" alt=""><span>Портал</span><img class="portal-chevron" src="assets/portal-chevron.svg" width="24" height="24" alt=""></button>
         <div class="submenu" id="portal-submenu">
-          <a href="#portal/site" aria-current="page">Сайт</a>
-          <a href="#portal/booking">Бронирование</a>
-          <a href="#portal/clients">Клиенты</a>
+          <a href="./" data-page="portal/site" aria-current="page">Сайт</a>
+          <a href="./" data-page="portal/booking">Бронирование</a>
+          <a href="./" data-page="portal/clients">Клиенты</a>
         </div>
       </div>
     </nav>
     <footer class="sidebar-footer">
-      <a class="footer-item" href="#download"><img src="assets/download.svg" width="24" height="24" alt=""><span>Скачать приложение</span></a>
-      <a class="footer-item" href="#support"><img src="assets/support.svg" width="24" height="24" alt=""><span>Написать в поддержку</span></a>
-      <div class="legal"><span>©2ГИС</span><a href="#legal">Правовая информация</a></div>
+      <a class="footer-item" href="./" data-page="download"><img src="assets/download.svg" width="24" height="24" alt=""><span>Скачать приложение</span></a>
+      <a class="footer-item" href="./" data-page="support"><img src="assets/support.svg" width="24" height="24" alt=""><span>Написать в поддержку</span></a>
+      <div class="legal"><span>©2ГИС</span><a href="./" data-page="legal">Правовая информация</a></div>
     </footer>
   </aside>
   <button class="scrim" id="scrim" aria-label="Закрыть меню" hidden></button>
@@ -42,12 +42,12 @@
     <header class="topbar">
       <div class="topbar-inner">
         <button class="mobile-menu" id="mobile-menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="sidebar">Меню</button>
-        <a class="venue" href="#company" aria-label="Ранак — Моя компания">
+        <a class="venue" href="./" data-page="company" aria-label="Ранак — Моя компания">
           <img class="avatar" id="venue-logo" src="assets/venue.png" alt="" width="36" height="36">
           <span class="venue-label"><span class="venue-name"><span id="venue-name">Ранак</span><img src="assets/verified.svg" alt="Подтверждено" width="15" height="15"></span><span class="subtitle" id="venue-address">Минск, пл. Свободы 4</span></span>
           <img class="venue-chevron" src="assets/venue-chevron.svg" alt="" width="24" height="24">
         </a>
-        <a class="profile" href="#profile" aria-label="Профиль — Алена Иванова">
+        <a class="profile" href="./" data-page="profile" aria-label="Профиль — Алена Иванова">
           <span class="profile-label"><span>Алена Иванова</span><span class="subtitle">aiv@rocketdata.io</span></span>
           <img class="avatar" src="assets/profile.png" width="36" height="36" alt="">
         </a>
